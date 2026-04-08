@@ -124,25 +124,6 @@ Key parameters (in `params_mod.f90`):
 
 To modify parameters, edit `params_mod.f90` and recompile with `make clean && make`.
 
-## Troubleshooting
-
-**"gfortran not found"**
-- Install GCC Fortran: Ubuntu/Debian: `sudo apt install gfortran`
-- macOS: `brew install gcc`
-- Windows: Use MinGW or Windows Subsystem for Linux (WSL)
-
-**"OpenMP not available"**
-- Ensure compiler flag `-fopenmp` is in Makefile (already included)
-- Update compiler to recent version supporting OpenMP
-
-**Slower than expected**
-- For N < 100: Brute-force is slower due to O(N²) scaling - expected
-- For N ≥ 100: Check system load and available CPU cores
-- Compile with `-O3` optimization flag (already in Makefile)
-
-**Force values very different between tests**
-- Small differences (< 1N): Numerical precision - acceptable
-- Large differences (> 100N) for same setup: Check particle initialization
 
 ## Project Structure
 
@@ -158,26 +139,8 @@ To modify parameters, edit `params_mod.f90` and recompile with `make clean && ma
 ├── benchmark_neighbour_search.f90 # Performance benchmarking
 ├── Makefile                       # Build configuration
 ├── README.md                      # This file
-└── NEIGHBOUR_SEARCH_*.md          # Documentation for optimization
 ```
 
-## Physical Model
-
-**Contact Model:** Linear spring-dashpot
-- Normal force: $F_n = \max(0, k_n \delta_{ij} - \gamma_n v_{n,ij})$
-- Where $\delta_{ij}$ is penetration depth and $v_{n,ij}$ is normal relative velocity
-
-**Time Integration:** Semi-implicit Euler
-- Velocity update: $v^{n+1} = v^n + \frac{F^n}{m} dt$
-- Position update: $x^{n+1} = x^n + v^{n+1} dt$
-
-## Documentation
-
-For detailed information:
-- **Quick Reference:** `NEIGHBOUR_SEARCH_QUICKREF.md`
-- **Technical Analysis:** `NEIGHBOUR_SEARCH_ANALYSIS.md`
-- **Integration Guide:** `NEIGHBOUR_SEARCH_USAGE.md`
-- **Implementation Overview:** `NEIGHBOUR_SEARCH_SUMMARY.md`
 
 ## Example Workflow
 
@@ -199,19 +162,3 @@ make
 # Generates results.csv and traj.csv for 1000 particles
 ```
 
-## Performance Notes
-
-- **Speedup achieved:** Up to 4.98x for large systems (N=2000)
-- **Pair reduction:** 99.68% fewer pair checks with neighbourhood search
-- **Best performance:** N ≥ 1000 particles where O(N) scaling dominates
-- **Validated:** Perfect accuracy for N ≤ 500 particles
-
-## License & Citation
-
-Based on standard DEM contact mechanics. Implementation includes OpenMP parallelization and spatial optimization for production-scale simulations.
-
----
-
-**Last Updated:** April 8, 2026  
-**Status:** Functional (validated N ≤ 500)  
-**Compiler:** gfortran with OpenMP support  
