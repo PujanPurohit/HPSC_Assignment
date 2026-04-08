@@ -1,0 +1,32 @@
+# Compiled objects
+*.o
+*.mod
+
+# Executables
+*.exe
+*.out
+
+# Data and outputs
+*.csv
+*.log
+*.png
+
+# Exclude other markdown files (keep only README.md)
+NEIGHBOUR_SEARCH_*.md
+walkthrough.md
+performance_analysis.md
+profiling_report.md
+
+# Build artifacts
+dem_solver*
+benchmark*
+!benchmark_neighbour_search.f90
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
